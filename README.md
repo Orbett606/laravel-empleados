@@ -1,18 +1,23 @@
-git init
-git config user.name "Andreysuarez"
-git config user.email "hamilthonandrey5@gmail.com"
+# Sistema de Empleados – Laravel + Vue + Inertia.js
 
-# ignora credenciales y dependencias pesadas
-echo vendor/>>.gitignore
-echo node_modules/>>.gitignore
-echo .env>>.gitignore
-echo public/storage>>.gitignore
-echo storage/*.key>>.gitignore
+## 🧩 Descripción
+Aplicación CRUD desarrollada en Laravel 10 con Vue 3 e Inertia.js, 
+que permite listar, filtrar y visualizar detalles de empleados.
 
-git add .
-git commit -m "feat: proyecto Laravel + Vue + Inertia con empleados, auth y API salarial"
+## ⚙️ Características
+- Autenticación con Laravel Breeze
+- Registro restringido a dominio @tessi.com
+- CRUD de empleados desde archivo JSON
+- API REST por rango salarial (`/api/empleados?min=1000&max=5000`)
+- UI moderna con Vue e Inertia
+- Pruebas automáticas con Pest y PHPUnit
 
-# conecta con tu repo
-git remote add origin https://github.com/Orbett606/laravel-empleados.git
-git branch -M main
-git push -u origin main
+## 🚀 Instalación
+```bash
+git clone https://github.com/Orbett606/laravel-empleados/tree/main
+composer install
+npm install && npm run build
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
